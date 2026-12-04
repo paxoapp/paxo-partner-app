@@ -10,6 +10,7 @@ import StatusStepper from "./StatusStepper";
 import SocialLinks from "./SocialLinks";
 import PlatformFeesAdmin from "./adminPlatformFees";
 import ManagedVenuesAdmin from "./managedVenues";
+import OffersAdmin from "./adminOffers";
 import { NegotiationToggle, NegotiableTag } from "./negotiation";
 import PartyPoolAdmin from "./partyPool";
 import { AgreementPanel, AgreementBadge, useAgreementMap } from "./agreementInvite";
@@ -3491,6 +3492,7 @@ export default function AdminApp() {
             ["customers", "Customers"],
             ["requests", "Requests"],
             ["featured", "Featured"],
+            ["offers", "Offers"],
             ["addons", "Add-Ons"],
             ["settlements", "Settlements"],
             ["platformFees", "Platform fees"],
@@ -3534,6 +3536,8 @@ export default function AdminApp() {
           <Requests session={session} />
         ) : section === "featured" ? (
           <FeaturedAdmin session={session} />
+        ) : section === "offers" ? (
+          <OffersAdmin session={session} />
         ) : section === "addons" ? (
           <AddonsAdmin session={session} />
         ) : section === "settlements" ? (

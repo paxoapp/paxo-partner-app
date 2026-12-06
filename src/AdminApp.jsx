@@ -2437,8 +2437,8 @@ function CustomerDetail({ session, customer, bookingStats, onBack, onUpdated }) 
   return (
     <div>
       <button onClick={onBack} className="text-sm text-slate-500 mb-4">← Back to customers</button>
-      <div className="flex items-start justify-between gap-4 mb-4">
-        <div>
+      <div className="flex items-start justify-between gap-4 mb-4 max-sm:flex-wrap max-sm:gap-2">
+        <div className="min-w-0 [overflow-wrap:anywhere]">
           <h2 className="text-2xl font-semibold">{customer.full_name || "Unnamed customer"}</h2>
           <p className="text-slate-500 text-sm">
             {[customer.phone, customer.email].filter(Boolean).join(" · ") || "—"} · Joined{" "}
@@ -3164,8 +3164,8 @@ function Dashboard({ session, venues, onGoToOnboarding }) {
         <div className="border border-rose-200 bg-rose-50 rounded-lg p-4 mb-4" data-testid="admin-alerts">
           <h2 className="text-sm font-semibold text-rose-800 mb-1">Needs your attention</h2>
           {alerts.map((a) => (
-            <div key={a.id} className="flex items-start justify-between gap-3 text-sm text-rose-900 py-1.5 border-t border-rose-100 first:border-0">
-              <span>
+            <div key={a.id} className="flex items-start justify-between gap-3 text-sm text-rose-900 py-1.5 border-t border-rose-100 first:border-0 max-sm:flex-wrap">
+              <span className="min-w-0 [overflow-wrap:anywhere]">
                 {a.urgent && <strong>URGENT · </strong>}
                 {a.message}
               </span>
@@ -3469,7 +3469,7 @@ export default function AdminApp() {
   const selected = venues.find((v) => v.id === selectedId) || null;
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
+    <div className="admin-root min-h-screen bg-slate-100 text-slate-900">
       <header className="bg-slate-900 text-white print:hidden">
         <div className="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between">
           <div className="flex items-baseline gap-2">
@@ -3484,7 +3484,7 @@ export default function AdminApp() {
       </header>
 
       <nav className="bg-white border-b border-slate-200 print:hidden">
-        <div className="max-w-5xl mx-auto px-5 flex gap-1">
+        <div className="admin-tabs max-w-5xl mx-auto px-5 flex gap-1">
           {[
             ["dashboard", "Dashboard"],
             ["onboarding", "Onboarding"],
@@ -3505,7 +3505,7 @@ export default function AdminApp() {
                 setSection(key);
                 setSelectedId(null);
               }}
-              className={`text-sm px-3 py-3 border-b-2 -mb-px ${
+              className={`text-sm px-3 py-3 border-b-2 -mb-px max-sm:whitespace-nowrap max-sm:shrink-0 ${
                 section === key
                   ? "border-slate-900 text-slate-900 font-medium"
                   : "border-transparent text-slate-500 hover:text-slate-700"

@@ -14,3 +14,37 @@
     font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   }
 }
+
+
+/* ===== Admin console on phones (below 640px only; desktop unchanged) ===== */
+@media (max-width: 639px) {
+  /* top menu: one scrollable row, scrollbar hidden; the shadow below shows which side has more tabs */
+  .admin-root .admin-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .admin-root .admin-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  /* scroll hint for the top menu and every sideways-scrolling table box: a soft shadow appears at an edge only while
+     there is more to scroll that way (white covers scroll with the content and hide the shadow at the ends) */
+  .admin-root .admin-tabs,
+  .admin-root .overflow-x-auto {
+    background-color: #fff;
+    background-image: linear-gradient(to right, #fff 30%, rgb(255 255 255 / 0)),
+      linear-gradient(to left, #fff 30%, rgb(255 255 255 / 0)),
+      radial-gradient(farthest-side at 0 50%, rgb(15 23 42 / 0.22), rgb(15 23 42 / 0)),
+      radial-gradient(farthest-side at 100% 50%, rgb(15 23 42 / 0.22), rgb(15 23 42 / 0));
+    background-position: left center, right center, left center, right center;
+    background-repeat: no-repeat;
+    background-size: 40px 100%, 40px 100%, 16px 100%, 16px 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+  /* tap targets at least 24 x 24 px (WCAG 2.2 AA) */
+  .admin-root button,
+  .admin-root a[href],
+  .admin-root select {
+    min-height: 24px;
+    min-width: 24px;
+  }
+}

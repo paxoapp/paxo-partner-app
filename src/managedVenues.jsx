@@ -340,8 +340,8 @@ export default function ManagedVenuesAdmin({ session }) {
         <div className="flex flex-col gap-3">
           {venues.map((v) => (
             <div key={v.id} className="bg-white border border-slate-200 rounded-lg p-4" data-testid={`managed-${v.id}`}>
-              <div className="flex items-start justify-between gap-3">
-                <div>
+              <div className="flex items-start justify-between gap-3 max-sm:flex-col">
+                <div className="min-w-0 [overflow-wrap:anywhere]">
                   <p className="font-semibold">{v.name}{v.open_to_negotiation && <NegotiableTag />}</p>
                   <p className="text-xs text-slate-500">
                     {[v.venue_type, v.city].filter(Boolean).join(" · ")} · {v.is_live ? "Live for customers" : "Not published yet"}
@@ -351,7 +351,7 @@ export default function ManagedVenuesAdmin({ session }) {
                     Owner: {v.contact_person_name || "—"} {v.contact_phone ? `· ${v.contact_phone}` : ""} {v.owner_contact_email ? `· ${v.owner_contact_email}` : ""}
                   </p>
                 </div>
-                <div className="flex flex-col gap-2 items-end shrink-0">
+                <div className="flex flex-col gap-2 items-end shrink-0 max-sm:flex-row max-sm:flex-wrap max-sm:items-start">
                   <button
                     disabled={busyId === v.id}
                     onClick={() => resetPassword(v)}

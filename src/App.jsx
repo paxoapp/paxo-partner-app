@@ -2206,7 +2206,7 @@ export default function App() {
 
   if (screen === "auth") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white flex flex-col justify-center px-6 py-16">
+      <div className="partner-root min-h-screen bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white flex flex-col justify-center px-6 py-16">
         <div className="max-w-sm mx-auto w-full">
           <a
             href="https://mypaxo.in"
@@ -2330,7 +2330,7 @@ export default function App() {
 
   if (screen === "forgot") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white flex flex-col justify-center px-6 py-16">
+      <div className="partner-root min-h-screen bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white flex flex-col justify-center px-6 py-16">
         <div className="max-w-sm mx-auto w-full">
           <button className="text-sm text-stone-400 mb-6" onClick={() => setScreen("auth")}>
             ← Back to sign in
@@ -2442,7 +2442,7 @@ export default function App() {
 
   if (screen === "setNewPassword") {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white flex flex-col justify-center px-6 py-16">
+      <div className="partner-root min-h-screen bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white flex flex-col justify-center px-6 py-16">
         <div className="max-w-sm mx-auto w-full">
           <h1 className="font-black text-3xl mb-1">Set a new password</h1>
           <p className="text-stone-400 text-sm mb-6">Choose a new password for your account.</p>
@@ -2484,7 +2484,7 @@ export default function App() {
 
   if (session && (screen === "submitVenue" || !partnerVenue)) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white px-6 py-10">
+      <div className="partner-root min-h-screen bg-gradient-to-br from-stone-900 via-stone-950 to-stone-900 text-white px-6 py-10">
         <div className="max-w-md mx-auto w-full">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-baseline gap-2">
@@ -2565,7 +2565,7 @@ export default function App() {
     .reduce((sum, b) => sum + Number(primaryPayment(b)?.amount || 0), 0);
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 pb-20 sm:pb-0">
+    <div className="partner-root min-h-screen bg-stone-50 text-stone-900 pb-20 sm:pb-0">
       <header className="bg-slate-900 text-white sticky top-0 z-30">
         <div className="max-w-4xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 shrink-0">
@@ -2640,7 +2640,7 @@ export default function App() {
               <>
                 <div className="fixed inset-0 z-[5]" onClick={() => setMenuOpen(false)} />
                 <div className="absolute right-0 top-10 w-48 bg-white text-stone-900 rounded-lg border border-stone-200 shadow-lg overflow-hidden z-10">
-                  <p className="px-4 py-3 text-xs text-stone-400 border-b border-stone-100 truncate">{session.email}</p>
+                  <p className="px-4 py-3 text-xs text-stone-400 border-b border-stone-100 truncate max-sm:whitespace-normal max-sm:[overflow-wrap:anywhere]">{session.email}</p>
                   <button className="w-full text-left px-4 py-2.5 text-sm hover:bg-stone-50 sm:hidden" onClick={() => { setScreen("packages"); setMenuOpen(false); }}>
                     Packages
                   </button>
@@ -3683,9 +3683,9 @@ export default function App() {
                     type="button"
                     key={b.id}
                     onClick={() => setDetailBookingId(b.id)}
-                    className="text-left border border-stone-200 rounded-xl p-5 bg-white flex items-center justify-between gap-4 hover:border-stone-300 hover:shadow-sm transition-shadow w-full"
+                    className="text-left border border-stone-200 rounded-xl p-5 bg-white flex items-center justify-between gap-4 max-sm:flex-wrap hover:border-stone-300 hover:shadow-sm transition-shadow w-full"
                   >
-                    <div>
+                    <div className="max-sm:min-w-0 max-sm:[overflow-wrap:anywhere]">
                       <p className="text-xs text-stone-400 font-mono">Booking ID: {b.booking_ref || b.id.slice(0, 8).toUpperCase()}</p>
                       <p className="font-medium">{b.venue_packages?.name}</p>
                       <p className="text-sm text-stone-500">{b.event_date}</p>
@@ -4198,9 +4198,9 @@ export default function App() {
             <div className="flex flex-col gap-3">
               {packages.map((p) => (
                 <div key={p.id} className="border border-stone-200 rounded-lg p-4 bg-white">
-                  <div className="flex items-start justify-between mb-2">
-                    <div>
-                      <div className="flex items-center gap-2">
+                  <div className="flex items-start justify-between mb-2 max-sm:flex-wrap max-sm:gap-y-2">
+                    <div className="max-sm:min-w-0">
+                      <div className="flex items-center gap-2 max-sm:flex-wrap max-sm:gap-y-1">
                         <p className="font-medium">{p.name}</p>
                         <span
                           className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${
@@ -4434,9 +4434,9 @@ export default function App() {
                     .map((a) => (
                       <div
                         key={a.id}
-                        className="bg-white border border-stone-200 rounded-lg p-4 flex items-start justify-between gap-3"
+                        className="bg-white border border-stone-200 rounded-lg p-4 flex items-start justify-between gap-3 max-sm:flex-wrap max-sm:gap-y-2"
                       >
-                        <div>
+                        <div className="max-sm:min-w-0">
                           <p className="font-medium">{a.name}</p>
                           {a.description && <p className="text-sm text-stone-500 mt-1">{a.description}</p>}
                         </div>

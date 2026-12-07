@@ -48,3 +48,18 @@
     min-width: 24px;
   }
 }
+
+/* Partner app on phones (below 640px only; desktop unchanged):
+   keep every button and link at least 24px tall/wide so it is easy to tap. */
+@media (max-width: 639px) {
+  .partner-root button,
+  .partner-root a[href],
+  .partner-root select {
+    min-height: 24px;
+    min-width: 24px;
+  }
+  /* plain inline text links ignore min-height; vertical padding enlarges the tap area without moving text */
+  .partner-root a[href]:not([class*="flex"]):not([class*="block"]):not([class*="grid"]) {
+    padding-block: 4px;
+  }
+}
